@@ -1,0 +1,116 @@
+
+% Define a profundidade da numeração (0 = sem numeração)
+\setcounter{secnumdepth}{0}
+
+% Define a profundidade do sumário (4 = inclui paragraph)
+\setcounter{tocdepth}{3}
+
+
+% Melhora o espaçamento entre as letras (kerning) e linhas
+% \SetTracking{encoding=*, family=tgpagella}{50} 			% Ajuste o valor (ex: 50) para um leve espaçamento
+% \renewcommand{\baselinestretch}{1.05} 				% Aumenta sutilmente o espaçamento entre linhas
+
+% Cores para fontes
+\definecolor{marrom1}{RGB}{153,0,0}
+\definecolor{laranja}{RGB}{204,119,34}
+\definecolor{marrom2}{HTML}{4a2b18}
+
+\definecolor{_condicoes_}{HTML}{CC2277}
+\definecolor{_valores_}{HTML}{CC7722}
+\definecolor{_nome_}{HTML}{5c6226}
+\definecolor{_descricao_}{HTML}{5c6226}
+\definecolor{_inspiracao_}{HTML}{008B8B}
+\definecolor{_desgaste_}{HTML}{008B8B}
+\definecolor{_atributos_}{HTML}{5c6226}
+\definecolor{_MP_}{HTML}{00abff}
+\definecolor{_PV_}{HTML}{DC143C}
+\definecolor{_DF_}{HTML}{696969}				
+\definecolor{_CD_}{HTML}{A9B307}
+
+
+
+
+\arrayrulecolor{marrom2}
+
+% Configurar cores padrão para TODAS as tabelas
+\AtBeginEnvironment{tabular}{%
+ 	\color{marrom2}			% Texto na cor marrom
+ 	\arrayrulecolor{marrom2}	% Linhas na cor marrom
+}
+
+\AtBeginEnvironment{tabularx}{		%
+	\color{marrom2}			%
+	\arrayrulecolor{marrom2}	%
+}
+
+\AtBeginEnvironment{longtable}{		%
+	\color{marrom2}			%
+	\arrayrulecolor{marrom2}	%
+}
+
+\makeatletter
+	\renewcommand\section[1]{					%
+		\@startsection{section}{1}{0pt}				%
+		{3.5ex plus 1ex minus .2ex}				%
+		{1ex}							%
+		{\normalfont\Large\bfseries\color{marrom1}}		%
+		*% Versão com asterisco para não numerar		%
+		{{\oldpilcrowsix}#1}					%
+		\par\vspace{0.5em}					%
+		{\color{marrom1}\hrule height 1pt}			%
+		\vspace{1em}						%
+		\addcontentsline{toc}{section}{#1}			%
+}
+\makeatother
+
+
+\makeatletter
+	\renewcommand\subsubsection{					%
+		\@startsection{paragraph}{4}{0pt}			%
+		{0pt}							% Espaço antes (removido)
+		{0.3em}							% Espaço depois
+		{\normalfont\normalsize\bfseries}			%
+	}
+\makeatother
+
+
+
+\newcommand{\titulobestiario}[1]{
+
+	\begin{center}
+		{\color{marrom1}\hrule height 1pt}
+		\vspace{0.4cm}
+		{\huge\scshape\color{marrom1} #1 \addcontentsline{toc}{section}{#1} }		
+		\vspace{0.4cm}
+		{\color{marrom1}\hrule height 1pt}
+		
+	\end{center}
+}
+
+\newcommand{\sectionbestiario}[1]{
+	\vspace{0.5cm}
+	{\noindent\normalfont\Large\bfseries\color{marrom1} #1 }
+	\vspace{0.15cm}
+	{\color{marrom1}\hrule height 1pt}
+	\vspace{0.3cm}
+}
+
+
+
+% circles text
+\newcommand*\circled[1]{\tikz[baseline=(char.base)]{
+	\node[shape=circle,draw,inner sep=1pt,line width=0.2pt] (char) {#1};}
+}
+
+
+% \newcommand*\roundedfixed[3]{\tikz[baseline=(char.base)]{
+% 	\node[shape=rectangle,draw,rounded corners=3mm, minimum width={#1}, minimum height={#2}, align=center] (char) {#3};}
+% }
+
+
+\newcommand*\roundedfixed[4]{\tikz[baseline=(char.base)]{
+	\node[shape=rectangle,draw,rounded corners=3mm, minimum width={#2}, minimum height={#3}, align=center, line width=#1] (char) {#4};}
+}
+
+
+

@@ -1,0 +1,26 @@
+\documentclass[oneside]{book}
+
+
+\input{formatting/preamble}
+\input{formatting/settings.tex}
+
+\begin{document}
+
+	\pagestyle{empty}
+	
+	\watermark{\centering \put(-60,-850){\includegraphics[scale=1.5]{formatting/background.jpg}} }
+
+	\begin{landscape}
+		\justifying\begin{multicols}{2}
+			{\input{content/ficha/ficha.tex}}
+			\clearpage
+			{
+				\fontsize{8.5pt}{10.5pt}\selectfont
+				{\input{content/regras/regras.tex}}
+				\clearpage
+			}
+		\end{multicols}
+	\end{landscape}
+\end{document}
+
+
